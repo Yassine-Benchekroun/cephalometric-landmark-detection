@@ -1,0 +1,70 @@
+# ==============================================================================
+# Byte-compiled / optimized / DLL files
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================================================================
+# Virtual Environments
+# ==============================================================================
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# ==============================================================================
+# Model Weights & Large Checkpoints (Avoid pushing >50MB files to GitHub)
+# ==============================================================================
+*.pth
+*.pt
+*.onnx
+model_weights.pth
+wheights_attempts/
+wheights attempts/
+good attempts/
+good_attempts/
+
+# ==============================================================================
+# Datasets, Labels & Raw Medical Imaging Data
+# ==============================================================================
+*.bmp
+labels.csv
+label.csv
+DentaVision_Project/dataset/RawImage/
+dataset/RawImage/
+data/
+
+# ==============================================================================
+# Local Render Test Images & Scratch Scripts
+# ==============================================================================
+rendered_skull.png
+test_render.jpg
+render_skull.py
+render skull.py
+
+# ==============================================================================
+# Training Logs, Visualizations & Checkpoints
+# ==============================================================================
+runs/
+wandb/
+.ipynb_checkpoints/
+*.log
+
+# ==============================================================================
+# IDE & Operating System Files
+# ==============================================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================================================================
+# Streamlit Configuration & Secrets
+# ==============================================================================
+.streamlit/secrets.toml

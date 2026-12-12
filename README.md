@@ -188,6 +188,10 @@ $$\theta = \arccos\left(\frac{\vec{v}_1 \cdot \vec{v}_2}{\|\vec{v}_1\| \|\vec{v}
 
 ---
 
+## 🧰 Tech stack
+
+Python · PyTorch · torchvision (EfficientNet-B4) · OpenCV · NumPy · Pillow · Streamlit · MATLAB (ISBI 2015 evaluation code)
+
 ## 📁 Project Structure
 
 ```

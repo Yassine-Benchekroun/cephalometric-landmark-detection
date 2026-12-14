@@ -36,6 +36,8 @@ label.csv
 DentaVision_Project/dataset/RawImage/
 dataset/RawImage/
 data/
+# Website statistics (aggregate landmark positions, no images) must be committed
+!web/data/
 
 # ==============================================================================
 # Local Render Test Images & Scratch Scripts

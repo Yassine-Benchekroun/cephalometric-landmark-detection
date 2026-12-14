@@ -195,6 +195,8 @@ Python · PyTorch · torchvision (EfficientNet-B4) · OpenCV · NumPy · Pillow 
 ## 📁 Project Structure
 
 ```
+├── server.py               # FastAPI server: serves web/ and the /api/analyse model endpoint
+├── web/                    # Website: image box, looping schematic, results (HTML, CSS, JS, fonts, dataset stats)
 ├── app.py                  # Streamlit interactive dark-mode medical dashboard
 ├── data_processor.py       # PyTorch Dataset with RAM-caching & photometric transforms
 ├── model_trainer.py        # Model architecture, training loop & ISBI metrics (MRE/SDR)
@@ -233,10 +235,13 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Launch the Interactive Medical Dashboard
+### 4. Launch the Website
 ```bash
-streamlit run app.py
+python server.py
 ```
+Open http://127.0.0.1:8000 and drop a lateral cephalogram into the image box. Next to it, an animated schematic built from the dataset loops through how the analysis works. Put `model_weights.pth` next to `server.py` to get real predictions; without it, the tool runs in a clearly labelled demo mode.
+
+The Streamlit dashboard is still available with `streamlit run app.py`.
 
 ### 5. Train or Fine-Tune the Model
 ```bash

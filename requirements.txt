@@ -4,3 +4,7 @@ numpy
 opencv-python-headless
 Pillow
 streamlit
+matplotlib
+fastapi
+uvicorn
+python-multipart

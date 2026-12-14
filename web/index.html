@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DentaVision · Cephalometric landmark detection</title>
+  <meta name="description" content="Drop a lateral cephalogram and get its landmarks, Steiner angles and skeletal class.">
+  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="intro">
+  <header class="topbar">
+    <a class="wordmark" href="./">DentaVision</a>
+    <nav class="topnav" aria-label="Links">
+      <a href="https://github.com/Yassine-Benchekroun/cephalometric-landmark-detection" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Left: what it does + the image box (becomes the readout after an upload) -->
+    <section class="panel" aria-labelledby="page-title">
+      <div class="intro">
+        <h1 class="display" id="page-title">Drop a lateral X-ray. Get the Steiner analysis.</h1>
+        <p class="lede">DentaVision locates 19 anatomical landmarks with an EfficientNet-B4 model, then measures SNA, SNB and ANB to suggest the skeletal class.</p>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/bmp,.bmp" class="sr-only">
+          <label for="file-input" class="dropzone-label">
+            <svg class="dropzone-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="28" height="30" rx="2"/><path d="M14 27c1-6 4-9 8-9s5 3 5 6M13 14h5M20 8v6"/></svg>
+            <span class="dropzone-title">Drop a cephalogram here</span>
+            <span class="dropzone-hint">or <u>choose a file</u>, PNG, JPG or BMP</span>
+          </label>
+          <p class="error" id="upload-error" role="alert" hidden></p>
+        </div>
+        <p class="model-status" id="model-status" data-mode="checking">Checking for the model…</p>
+      </div>
+
+      <div class="readout" id="readout" hidden>
+        <p class="demo-note" id="demo-note" hidden>Demo tracing. No model is connected, so these are the dataset’s average landmark positions, not a reading of this image.</p>
+        <p class="readout-kicker">Skeletal classification</p>
+        <h2 class="class-name" id="class-name" tabindex="-1">Class I</h2>
+        <p class="class-meaning" id="class-meaning"></p>
+
+        <table class="angles">
+          <caption class="sr-only">Steiner measurements for this X-ray</caption>
+          <thead><tr><th scope="col">Angle</th><th scope="col" class="num">Measured</th><th scope="col" class="num">Norm</th><th scope="col">Status</th></tr></thead>
+          <tbody id="angles-body"></tbody>
+        </table>
+
+        <label class="switch">
+          <input type="checkbox" id="show-all" role="switch">
+          <span>Show all 19 landmarks</span>
+        </label>
+
+        <details class="coords">
+          <summary>Landmark coordinates</summary>
+          <table>
+            <caption class="sr-only">Landmark coordinates in image pixels</caption>
+            <thead><tr><th scope="col">Landmark</th><th scope="col" class="num">x</th><th scope="col" class="num">y</th></tr></thead>
+            <tbody id="coords-body"></tbody>
+          </table>
+        </details>
+
+        <div class="result-actions">
+          <button type="button" class="button button--primary" id="download-png">Download tracing</button>
+          <button type="button" class="button button--quiet" id="download-json">Download report</button>
+          <button type="button" class="button button--quiet" id="reset">Analyse another X-ray</button>
+        </div>
+        <p class="sr-only" id="result-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Right: the looping schematic (becomes the traced X-ray after an upload) -->
+    <section class="view" aria-label="Cephalometric schematic">
+      <figure class="stage" id="stage" data-state="hero">
+        <div class="stage-frame">
+          <svg id="plate-svg" role="img" aria-labelledby="scene-caption" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <figcaption class="player">
+          <p class="scene-caption" id="scene-caption"></p>
+          <div class="player-bar">
+            <button type="button" class="play" id="play" aria-label="Pause animation">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>
+            </button>
+            <ol class="timeline" id="timeline" aria-label="Scenes"></ol>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="film" id="film" hidden>
+        <img id="xray" alt="">
+        <svg id="overlay" aria-hidden="true"></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Research prototype, not a medical device. A clinician must review every tracing.</p>
+    <p>Data: ISBI 2015 cephalometric challenge, 400 patients. Model: EfficientNet-B4. Analysis: Steiner (1953).</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
